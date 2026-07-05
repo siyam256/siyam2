@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Redirecting...</title>
+    <script>
+        // এখানে আপনার দুটো ওয়েবসাইটের লিংক দেওয়া হয়েছে
+        const links = {
+            "resize": "https://admission-calendar.com/resizer/",  // আপনার ১ম ওয়েবসাইটের আসল লিংক এখানে বসান
+            "ac": "https://admission-calendar.com/"  // আপনার ২য় ওয়েবসাইটের আসল লিংক এখানে বসান
+        };
+
+        // URL থেকে শর্ট কোডটি (site1 বা site2) বের করার নিয়ম
+        const path = window.location.pathname.replace(/\/$/, "").split("/").pop();
+
+        // কোড মিললে সেই ওয়েবসাইটে রিডাইরেক্ট হবে
+        if (links[path]) {
+            window.location.href = links[path];
+        } else {
+            // যদি কেউ ভুল লিংকে ঢোকে
+            document.body.innerHTML = "<h2 style='text-align:center; margin-top:50px;'>ভুল লিংক! কোনো ওয়েবসাইট খুঁজে পাওয়া যায়নি।</h2>";
+        }
+    </script>
+</head>
+<body>
+</body>
+</html>
